@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Adjust Page Brightness</title>
+  <link rel="icon" href="assets/icon.png">
+  <style>
+    :root { --bg:#f6f5f2; --card:#fff; --ink:#1b1b19; --muted:#6f6d66; --line:#e4e2dc; --line2:#d3d0c8; --sun:#f2b84b; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141413; --card:#1c1c1a; --ink:#f1f0ec; --muted:#a3a198; --line:#2b2b28; --line2:#3a3a35; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+      background: var(--bg); color: var(--ink); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .card { width: 100%; max-width: 540px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 34px 32px 26px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-weight: 650; font-size: 14px; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    h1 { font-size: 24px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 8px; }
+    p { margin: 0 0 18px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+    .chips label { cursor: pointer; }
+    .chips input { position: absolute; opacity: 0; pointer-events: none; }
+    .chips span { display: inline-block; padding: 8px 14px; border: 1.5px solid var(--line2); border-radius: 999px; font-size: 13.5px; font-weight: 550; background: transparent; }
+    .chips label:hover span { background: var(--bg); }
+    .chips input:checked + span { background: var(--ink); color: var(--card); border-color: var(--ink); }
+    .chips input:focus-visible + span { outline: 2px solid var(--sun); outline-offset: 2px; }
+    textarea { width: 100%; min-height: 84px; resize: vertical; padding: 11px 13px; font: inherit; font-size: 14px; color: var(--ink);
+      background: transparent; border: 1.5px solid var(--line2); border-radius: 12px; margin-bottom: 16px; }
+    textarea:focus { outline: 2px solid var(--sun); outline-offset: 1px; }
+    .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .go { background: var(--sun); color: #1b1b19; border: 0; border-radius: 11px; padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer; }
+    .go:hover { filter: brightness(1.06); }
+    .re { color: var(--muted); font-size: 14px; }
+    .re a { color: var(--ink); font-weight: 600; }
+    .foot { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+    .foot a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><img src="assets/icon.png" alt=""><span>Adjust Page Brightness</span></div>
+    <h1 id="h"></h1>
+    <p id="intro"></p>
+    <fieldset class="chips" id="chips" style="padding:0"></fieldset>
+    <textarea id="more"></textarea>
+    <div class="row">
+      <button class="go" id="send" type="button"></button>
+      <span class="re" id="re"></span>
+    </div>
+    <p class="foot" id="foot"></p>
+  </main>
+  <script>
+    var MAIL = 'adjustpagebrightness@gmail.com';
+    // Google Form: FORM_ID and the entry ids come from the form's "Get pre-filled link". Empty = mailto fallback.
+    var FORM = { id: '1FAIpQLSd5Om8PUwth0RGMQaIN9KcJd_1FTUtDtU9G_K5CDoxRvlRj5Q', reason: 'entry.869389966', message: 'entry.505132174', version: 'entry.443142880', lang: 'entry.1576969877', country: 'entry.247845880' };
+    var STORE = 'https://chromewebstore.google.com/detail/hfdnjhopjjpihkjebbbakcibfcecbgjp';
+    var T = {
+      en: {
+        h: 'Sorry to see you go', intro: 'What made you remove it? Pick what fits. It helps me fix it for the next person.',
+        reasons: ['Too many permissions', "Didn't work on a site", "Didn't like the design", 'Not bright or dark enough', 'Found another extension', 'Other'],
+        more: 'Anything else? (optional)', send: 'Continue to the short form',
+        re: 'Removed by mistake? <a href="' + STORE + '">Reinstall</a>',
+        foot: 'This page itself stores nothing. The button opens a Google Form with your answers, the extension version, language and country already filled in. Nothing is sent until you press Submit there. <a href="privacy.html">Privacy policy</a>',
+        subject: 'Feedback: '
+      },
+      tr: {
+        h: 'Gittiğine üzüldük', intro: 'Neden kaldırdın? Uygun olanı seç, bir sonraki kişi için düzeltmeme yardımcı olur.',
+        reasons: ['Çok fazla izin istiyor', 'Bir sitede çalışmadı', 'Tasarımı sevmedim', 'Yeterince parlak/karanlık değil', 'Başka bir uzantı buldum', 'Diğer'],
+        more: 'Eklemek istediğin bir şey var mı? (isteğe bağlı)', send: 'Kısa forma geç',
+        re: 'Yanlışlıkla mı kaldırdın? <a href="' + STORE + '">Tekrar yükle</a>',
+        foot: 'Bu sayfanın kendisi hiçbir şey saklamaz. Düğme, cevaplarını ve uzantı sürümü, dil, ülke bilgisini önceden doldurulmuş bir Google Formu açar. Orada Gönder\'e basmadıkça hiçbir şey iletilmez. <a href="privacy.html">Gizlilik politikası</a>',
+        subject: 'Geri bildirim: '
+      }
+    };
+    var lang = /^tr/i.test(navigator.language || '') ? 'tr' : 'en', s = T[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('h').textContent = s.h;
+    document.getElementById('intro').textContent = s.intro;
+    document.getElementById('more').placeholder = s.more;
+    document.getElementById('send').textContent = s.send;
+    document.getElementById('re').innerHTML = s.re;
+    document.getElementById('foot').innerHTML = s.foot;
+    var chips = document.getElementById('chips');
+    s.reasons.forEach(function (r, i) {
+      var l = document.createElement('label'), inp = document.createElement('input'), sp = document.createElement('span');
+      inp.type = 'radio'; inp.name = 'why'; inp.value = r; sp.textContent = r; l.appendChild(inp); l.appendChild(sp); chips.appendChild(l);
+    });
+    var q = new URLSearchParams(location.search);
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var m = /[-_]([A-Za-z]{2})$/.exec(navigator.language || '');
+    var country = (m ? m[1].toUpperCase() : '') + (tz ? (m ? ' · ' : '') + tz : '');
+    var info = { version: q.get('v') || '', lang: q.get('lang') || navigator.language || '', country: country };
+    document.getElementById('send').addEventListener('click', function () {
+      var c = chips.querySelector('input:checked');
+      var reason = c ? c.value : '', text = document.getElementById('more').value;
+      if (FORM.id) {
+        var u = 'https://docs.google.com/forms/d/e/' + FORM.id + '/viewform?usp=pp_url';
+        [['reason', reason], ['message', text], ['version', info.version], ['lang', info.lang], ['country', info.country]].forEach(function (kv) {
+          if (FORM[kv[0]]) u += '&' + FORM[kv[0]] + '=' + encodeURIComponent(kv[1]);
+        });
+        location.href = u;
+        return;
+      }
+      var body = text + (text ? '\n\n' : '') + '— v' + info.version + ' / ' + info.lang + ' / ' + info.country;
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(s.subject + reason) + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>
