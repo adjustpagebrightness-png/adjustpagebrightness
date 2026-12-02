@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy | Adjust Page Brightness - Dimly</title>
-<meta name="description" content="Privacy policy for the Adjust Page Brightness - Dimly Chrome extension: what data is collected (none), what's stored locally, and why each permission is requested.">
+<title>Privacy Policy | Adjust Page Brightness - Control Tab Brightness</title>
+<meta name="description" content="Privacy policy for the Adjust Page Brightness - Control Tab Brightness Chrome extension: what data is collected (none), what's stored locally, and why each permission is requested.">
 <link rel="canonical" href="https://adjustpagebrightness-png.github.io/adjustpagebrightness/privacy.html">
 <link rel="icon" href="assets/icon.png">
 <meta name="robots" content="index, follow">
@@ -29,9 +29,9 @@
 <main class="policy">
   <a class="back-link" href="index.html">← Back to home</a>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: September 23, 2026</p>
+  <p class="updated">Last updated: December 2, 2026</p>
 
-  <p>Adjust Page Brightness - Dimly ("the extension") is built to work with as little data as possible. This page explains, in plain language, what the extension does and doesn't do with your information.</p>
+  <p>Adjust Page Brightness - Control Tab Brightness ("the extension") is built to work with as little data as possible. This page explains, in plain language, what the extension does and doesn't do with your information.</p>
 
   <h2>The short version</h2>
   <ul>
@@ -48,15 +48,17 @@
     <li>Auto Brightness and sunrise/sunset preferences</li>
     <li>Night mode filter color</li>
     <li>Usage statistics you generate by using the extension (which you can export or clear at any time)</li>
+    <li>A small local counter (how many times you opened the popup, and whether you dismissed the optional review reminder) used only to decide when to show that reminder</li>
     <li>Your coordinates, only if you turn on sunrise/sunset auto mode — used solely for the on-device sunrise/sunset calculation described below</li>
   </ul>
 
   <h2>Location data</h2>
-  <p>If you choose to enable the "Sunrise / sunset" auto mode, the extension asks your browser for a one-time location reading, using the standard <code>geolocation</code> Web API. That coordinate is:</p>
+  <p>If you choose to enable the "Sunrise / sunset" auto mode, the extension asks your browser for a one-time location reading, using the standard <code>geolocation</code> Web API. The extension asks for your confirmation first, and nothing is read until you accept. That coordinate is:</p>
   <ul>
     <li>Used only to calculate today's sunrise and sunset time, with a public, offline astronomical formula (NOAA's solar position equations) that runs entirely on your device</li>
     <li>Never sent to any server, including ours — there is no server in this feature at all</li>
     <li>Stored locally so the extension can recompute the times once a day without asking again</li>
+    <li>Matched to a nearby city name using a list of cities that is bundled inside the extension (data from <a href="https://www.geonames.org/">GeoNames</a>, CC BY 4.0). The match is made on your device; no lookup request is sent</li>
   </ul>
   <p>You can turn this off at any time by switching back to manual times in the popup, which also removes the stored coordinates from use.</p>
 
@@ -68,12 +70,14 @@
     <tr><td><code>commands</code></td><td>Power the optional keyboard shortcuts for adjusting brightness without opening the popup.</td></tr>
     <tr><td><code>contextMenus</code></td><td>Add the right-click option to quickly add the current site to your managed list.</td></tr>
     <tr><td><code>notifications</code></td><td>Show small, local confirmations for certain in-extension actions.</td></tr>
+    <tr><td><code>geolocation</code></td><td>Read your coordinates once, on-device, to calculate sunrise/sunset — only used after you confirm, when you turn this feature on. See "Location data" above.</td></tr>
     <tr><td><code>alarms</code></td><td>Recompute sunrise/sunset times once a day when auto mode is on, since they shift slightly every day.</td></tr>
-    <tr><td><code>geolocation</code></td><td>Read your coordinates once, on-device, to calculate sunrise/sunset — only requested if you turn this feature on. See "Location data" above.</td></tr>
   </table>
 
   <h2>Third-party services</h2>
-  <p>The extension does not use any third-party analytics, advertising, or tracking services. It makes no network requests as part of its normal operation — brightness control and sunrise/sunset calculations both happen entirely on your device.</p>
+  <p>The extension does not use any third-party analytics, advertising, or tracking services, and it does not send your settings, the sites you visit, or your location to any server. Brightness control and sunrise/sunset calculations happen entirely on your device. Site icons in the popup are drawn locally and no fonts are loaded from external servers.</p>
+  <p>Two links lead to web pages only if you choose to open them: the optional "Write a review" link opens the extension's Chrome Web Store page, and after you uninstall the extension Chrome opens a short feedback page hosted on GitHub Pages. The extension itself sends no data to either page, except that the address of the feedback page carries the extension version and your interface language (for example <code>?v=1.9.0&amp;lang=tr</code>).</p>
+  <p>The feedback page can open an optional Google Form. If you continue, the form arrives with your chosen reason, the extension version, your interface language and your country or time zone already filled in, and nothing is sent unless you press Submit. Answers you submit are stored in Google Forms, are used only to fix problems, and contain no name or email address unless you type one yourself.</p>
 
   <h2>Children's privacy</h2>
   <p>The extension is a general-purpose browser tool and does not knowingly collect any information from anyone, including children, because it does not collect information from anyone at all.</p>
@@ -87,7 +91,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-row">
-    <div>© 2026 Adjust Page Brightness - Dimly</div>
+    <div>© 2026 Adjust Page Brightness - Control Tab Brightness</div>
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="contact.html">Contact</a>
